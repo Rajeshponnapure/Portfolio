@@ -1,32 +1,55 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from '@playwright/test';
 
 test.describe('Portfolio', () => {
-  test('home page loads and shows hero section', async ({ page }) => {
-    await page.goto('/')
-    await expect(page.locator('text=Rajesh')).toBeVisible()
-    await expect(page.locator('text=AI Engineer')).toBeVisible()
-  })
+  test('home page loads hero, flagships, and accurate contact details', async ({ page }) => {
+    await page.goto('/');
+    await expect(
+      page.getByRole('heading', {
+        level: 1,
+        name: /Autonomous agents and production web systems/i,
+      }),
+    ).toBeVisible();
+    await expect(page.getByText('Ads Studio & AI Video Director')).toBeVisible();
+    await expect(page.getByText('AI Instagram Email Publishing Agent')).toBeVisible();
+    await expect(page.locator('footer')).toBeVisible();
 
-  test('navigation works', async ({ page }) => {
-    await page.goto('/')
-    await page.click('text=Projects')
-    await expect(page).toHaveURL(/.*projects/)
-    await expect(page.locator('text=Mission Manifest')).toBeVisible()
-  })
+    const bodyText = (await page.locator('body').innerText()) || '';
+    expect(bodyText).not.toMatch(/9381265797/i);
+    expect(bodyText).not.toMatch(/sudoku/i);
+    expect(bodyText).not.toMatch(/whatsapp/i);
+  });
 
-  test('all pages accessible', async ({ page }) => {
-    const pages = ['/', '/about', '/projects', '/arsenal', '/journey', '/connect']
-    for (const path of pages) {
-      await page.goto(path)
-      await expect(page.locator('footer')).toBeVisible()
-    }
-  })
+  test('light and dark theme toggle persists cleanly', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).not.toHaveClass(/\bdark\b/);
 
-  test('reduced motion respected', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/')
-    // Animations should be disabled
-    const heroFloat = page.locator('.hero-float')
-    await expect(heroFloat).toHaveCSS('animation', 'none')
-  })
-})
+    await page.getByRole('button', { name: /switch to dark theme/i }).click();
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+
+    await page.reload();
+    await expect(page.locator('html')).toHaveClass(/\bdark\b/);
+  });
+
+  test('all work archive filtering and case study navigation work', async ({ page }) => {
+    await page.goto('/work');
+    await expect(page.getByRole('heading', { level: 1, name: /all work/i })).toBeVisible();
+
+    await page.getByRole('tab', { name: /AI & Agents/i }).click();
+    await expect(page.getByText('AI Instagram Email Publishing Agent')).toBeVisible();
+    await expect(page.getByText('Satya Stores E-Commerce & Admin')).toHaveCount(0);
+
+    await page.goto('/work/ads-video-studio');
+    await expect(
+      page.getByRole('heading', { level: 1, name: /Ads Studio & AI Video Director/i }),
+    ).toBeVisible();
+    await expect(page.locator('video')).toBeVisible();
+  });
+
+  test('no horizontal overflow on viewport', async ({ page }) => {
+    await page.goto('/');
+    const hasOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(hasOverflow).toBe(false);
+  });
+});
