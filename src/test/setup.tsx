@@ -26,6 +26,11 @@ vi.mock('framer-motion', () => {
     delete clean.layoutId;
     return clean;
   };
+  const makeMotionValue = (initial = 0) => ({
+    get: () => initial,
+    set: vi.fn(),
+    on: vi.fn(() => () => {}),
+  });
   return {
     motion: {
       div: ({ children, ...props }: Record<string, unknown>) => (
@@ -34,9 +39,23 @@ vi.mock('framer-motion', () => {
       span: ({ children, ...props }: Record<string, unknown>) => (
         <span {...stripMotionProps(props)}>{children as ReactNode}</span>
       ),
+      p: ({ children, ...props }: Record<string, unknown>) => (
+        <p {...stripMotionProps(props)}>{children as ReactNode}</p>
+      ),
+      section: ({ children, ...props }: Record<string, unknown>) => (
+        <section {...stripMotionProps(props)}>{children as ReactNode}</section>
+      ),
+      article: ({ children, ...props }: Record<string, unknown>) => (
+        <article {...stripMotionProps(props)}>{children as ReactNode}</article>
+      ),
     },
     AnimatePresence: ({ children }: { children?: ReactNode }) => <>{children}</>,
     MotionConfig: ({ children }: { children?: ReactNode }) => <>{children}</>,
+    useScroll: () => ({ scrollYProgress: makeMotionValue(0) }),
+    useSpring: (v: unknown) => v,
+    useTransform: () => 0,
+    useMotionValue: (v: number) => makeMotionValue(v),
+    useMotionTemplate: () => 'none',
   };
 });
 
@@ -65,4 +84,8 @@ if (typeof globalThis !== 'undefined') {
     unobserve: vi.fn(),
     disconnect: vi.fn(),
   }));
+}
+
+if (typeof HTMLCanvasElement !== 'undefined') {
+  HTMLCanvasElement.prototype.getContext = vi.fn(() => null) as unknown as typeof HTMLCanvasElement.prototype.getContext;
 }

@@ -3,46 +3,58 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   Editorial Studio Design Tokens
+   Editorial Studio Design Tokens + Ambient Motion System
    Light-first alabaster canvas + deep charcoal ink + single cobalt accent.
    Obsidian dark mode with calibrated AA contrast across every surface.
    ========================================================================== */
 
 :root {
-  --bg: #f8f8f6;
-  --surface: #ffffff;
-  --surface-subtle: #f1f2ee;
-  --border: #e3e5ea;
-  --border-strong: #cdd2dc;
+  --bg: #f7f8fa;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-solid: #ffffff;
+  --surface-subtle: #eff1f5;
+  --surface-tinted: rgba(239, 242, 248, 0.58);
+  --border: #e1e5ed;
+  --border-strong: #c8d0de;
   --ink: #0f141d;
   --ink-secondary: #434c5c;
-  --ink-muted: #5d6778;
+  --ink-muted: #5b6578;
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
-  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent-soft: rgba(29, 78, 216, 0.09);
   --accent-ink: #ffffff;
-  --shadow-soft: 0 1px 2px rgba(15, 20, 29, 0.04), 0 8px 24px rgba(15, 20, 29, 0.04);
-  --shadow-elevated: 0 2px 6px rgba(15, 20, 29, 0.05), 0 18px 40px rgba(15, 20, 29, 0.08);
+  --spotlight: rgba(29, 78, 216, 0.08);
+  --wash-1: rgba(37, 99, 235, 0.11);
+  --wash-2: rgba(99, 102, 241, 0.08);
+  --wash-3: rgba(14, 165, 233, 0.08);
+  --shadow-soft: 0 1px 2px rgba(15, 20, 29, 0.04), 0 8px 24px rgba(15, 20, 29, 0.045);
+  --shadow-elevated: 0 4px 10px rgba(15, 20, 29, 0.06), 0 22px 48px rgba(15, 20, 29, 0.09);
   --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
 
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0a0c10;
-  --surface: #11141c;
-  --surface-subtle: #161b26;
-  --border: #232938;
-  --border-strong: #323a4e;
+  --bg: #090c12;
+  --surface: rgba(16, 20, 30, 0.82);
+  --surface-solid: #111520;
+  --surface-subtle: #151b28;
+  --surface-tinted: rgba(17, 22, 34, 0.62);
+  --border: #22293a;
+  --border-strong: #323c52;
   --ink: #f3f5f8;
   --ink-secondary: #b1bacb;
   --ink-muted: #8490a6;
   --accent: #3b82f6;
   --accent-hover: #60a5fa;
-  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-soft: rgba(59, 130, 246, 0.15);
   --accent-ink: #ffffff;
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.3);
-  --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.45), 0 22px 48px rgba(0, 0, 0, 0.48);
+  --spotlight: rgba(96, 165, 250, 0.13);
+  --wash-1: rgba(59, 130, 246, 0.16);
+  --wash-2: rgba(99, 102, 241, 0.12);
+  --wash-3: rgba(14, 165, 233, 0.1);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.32);
+  --shadow-elevated: 0 6px 14px rgba(0, 0, 0, 0.48), 0 24px 52px rgba(0, 0, 0, 0.52);
 
   color-scheme: dark;
 }
@@ -77,7 +89,7 @@
     background-color: var(--bg);
     color: var(--ink);
     overflow-x: clip;
-    transition: background-color 220ms var(--ease-out-expo), color 220ms var(--ease-out-expo);
+    transition: background-color 240ms var(--ease-out-expo), color 240ms var(--ease-out-expo);
   }
 
   ::selection {
@@ -95,7 +107,43 @@
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Tactile press feedback (Emil Kowalski design engineering principle) */
+/* Soft ambient architectural gradient washes (Aurora-inspired) */
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, -2%, 0) scale(1.06);
+  }
+}
+
+.ambient-wash {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(88px);
+  will-change: transform;
+  animation: ambientDrift 22s ease-in-out infinite;
+}
+
+.ambient-wash-top {
+  top: -16%;
+  right: -8%;
+  width: min(760px, 75vw);
+  height: min(620px, 65vw);
+  background: radial-gradient(circle at 40% 40%, var(--wash-1), var(--wash-2) 52%, transparent 76%);
+}
+
+.ambient-wash-bottom {
+  bottom: -18%;
+  left: -10%;
+  width: min(720px, 72vw);
+  height: min(560px, 60vw);
+  animation-delay: -11s;
+  background: radial-gradient(circle at 50% 50%, var(--wash-3), var(--wash-2) 55%, transparent 78%);
+}
+
+/* Tactile press feedback */
 .pressable {
   transition:
     transform 150ms var(--ease-out-expo),
@@ -109,14 +157,20 @@
   transform: scale(0.975);
 }
 
-/* Smooth hover zoom gated to fine-pointer devices only */
+/* Smooth hover zoom & spotlight gated to fine-pointer devices only */
 .media-zoom {
-  transition: transform 520ms var(--ease-out-expo);
+  transition: transform 540ms var(--ease-out-expo);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .group:hover .media-zoom {
     transform: scale(1.03);
+  }
+}
+
+@media (hover: none) {
+  .spotlight-layer {
+    display: none;
   }
 }
 
@@ -141,6 +195,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ambient-wash {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {

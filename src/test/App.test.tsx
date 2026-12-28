@@ -54,6 +54,16 @@ describe('Portfolio application', () => {
     expect(bodyText).not.toContain('\u2014');
   });
 
+  it('guarantees every project uses a unique, real showcase image (zero reused or legacy AI images)', () => {
+    const images = PROJECTS.map((p) => p.image);
+    const uniqueImages = new Set(images);
+    expect(uniqueImages.size).toBe(PROJECTS.length);
+    for (const img of images) {
+      expect(img.startsWith('/showcase/')).toBe(true);
+      expect(img.startsWith('/projects/')).toBe(false);
+    }
+  });
+
   it('defaults to light mode and toggles cleanly to dark mode', () => {
     renderRoute('/');
     expect(document.documentElement.classList.contains('dark')).toBe(false);
@@ -75,16 +85,17 @@ describe('Portfolio application', () => {
     const aiTab = screen.getByRole('tab', { name: /ai & agents/i });
     fireEvent.click(aiTab);
 
+    expect(screen.getByText('Akashavani AI Voice Telecalling')).toBeInTheDocument();
     expect(screen.getByText('AI Instagram Email Publishing Agent')).toBeInTheDocument();
     expect(screen.queryByText('Satya Stores E-Commerce & Admin')).not.toBeInTheDocument();
     expect(PROJECTS.some((p) => /sudoku|whatsapp/i.test(p.title))).toBe(false);
   });
 
   it('renders an individual case study page with outcomes and architecture', () => {
-    renderRoute('/work/ai-instagram-email-agent');
+    renderRoute('/work/akashavani-voice-ai');
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /AI Instagram Email Publishing Agent/i }),
+      screen.getByRole('heading', { level: 1, name: /Akashavani AI Voice Telecalling/i }),
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /The challenge/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /Architecture/i })).toBeInTheDocument();

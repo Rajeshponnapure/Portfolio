@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Portfolio', () => {
-  test('home page loads hero, flagships, and accurate contact details', async ({ page }) => {
+  test('home page loads hero, flagships, ambient backdrop, and accurate contact details', async ({
+    page,
+  }) => {
     await page.goto('/');
     await expect(
       page.getByRole('heading', {
@@ -9,8 +11,10 @@ test.describe('Portfolio', () => {
         name: /Autonomous agents and production web systems/i,
       }),
     ).toBeVisible();
+    await expect(page.getByText('Akashavani AI Voice Telecalling')).toBeVisible();
     await expect(page.getByText('Ads Studio & AI Video Director')).toBeVisible();
     await expect(page.getByText('AI Instagram Email Publishing Agent')).toBeVisible();
+    await expect(page.locator('canvas')).toBeVisible();
     await expect(page.locator('footer')).toBeVisible();
 
     const bodyText = (await page.locator('body').innerText()) || '';
@@ -30,17 +34,17 @@ test.describe('Portfolio', () => {
     await expect(page.locator('html')).toHaveClass(/\bdark\b/);
   });
 
-  test('all work archive filtering and case study navigation work', async ({ page }) => {
+  test('all work archive filtering and case study video navigation work', async ({ page }) => {
     await page.goto('/work');
     await expect(page.getByRole('heading', { level: 1, name: /all work/i })).toBeVisible();
 
     await page.getByRole('tab', { name: /AI & Agents/i }).click();
-    await expect(page.getByText('AI Instagram Email Publishing Agent')).toBeVisible();
+    await expect(page.getByText('Akashavani AI Voice Telecalling')).toBeVisible();
     await expect(page.getByText('Satya Stores E-Commerce & Admin')).toHaveCount(0);
 
-    await page.goto('/work/ads-video-studio');
+    await page.goto('/work/akashavani-voice-ai');
     await expect(
-      page.getByRole('heading', { level: 1, name: /Ads Studio & AI Video Director/i }),
+      page.getByRole('heading', { level: 1, name: /Akashavani AI Voice Telecalling/i }),
     ).toBeVisible();
     await expect(page.locator('video')).toBeVisible();
   });

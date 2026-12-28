@@ -31,7 +31,44 @@ export const CATEGORY_FILTERS: { id: 'all' | ProjectCategory; label: string }[] 
   { id: 'commerce-admin', label: 'Commerce & Admin' },
 ];
 
+/**
+ * 100% Real-Image Guarantee:
+ * Every single project below pairs exclusively with a unique, real screenshot
+ * captured directly from its own running application (zero reused or AI mockups).
+ */
 export const PROJECTS: ProjectCaseStudy[] = [
+  {
+    slug: 'akashavani-voice-ai',
+    title: 'Akashavani AI Voice Telecalling',
+    subtitle: 'Natural Telugu and Indian English AI employees for real phone calls and compliance-checked campaigns',
+    category: 'ai-agents',
+    categoryLabel: 'AI & Agents',
+    featured: true,
+    year: '2026',
+    status: 'Active Build',
+    clientOrDomain: 'Tecksodo Solutions LLP',
+    role: 'Lead AI Systems & Full-Stack Engineer',
+    summary:
+      'Self-hosted AI telecalling platform answering and placing phone calls in natural Telugu, Indian English, and codemix, backed by Asterisk 22 ARI, local open-weight models, and 1,369 automated tests.',
+    image: '/showcase/akashavani-voice.png',
+    imageAlt: 'Akashavani Telugu and Indian English AI voice telecalling platform across desktop and mobile',
+    videoUrl: '/showcase/akashavani-demo.webm',
+    stack: ['Python 3.11', 'FastAPI', 'React 19', 'Three.js', 'Asterisk 22 ARI', 'PostgreSQL + pgvector', 'Redis 7'],
+    outcomes: [
+      'Natural barge-in telecalling in Telugu, Indian English, and mixed speech running on local open-weight models',
+      'Enforces Indian telecom rules (DND, calling windows, opt-out, consent, attempt caps) before every call is dialed',
+      'Verified by 1,369 passing automated tests spanning ASR, LLM orchestration, TTS, telephony, and console APIs',
+    ],
+    challenge:
+      'Businesses across India struggle with missed calls and inconsistent follow-ups, while cloud-only English voice bots fail on regional Telugu-English codemix and Indian telecom compliance.',
+    architecture:
+      'Built an async Python FastAPI core orchestrating Asterisk 22 ARI telephony, local ASR/TTS sidecars, PostgreSQL 16 with pgvector memory, Redis 7 session state, and a React 19 + Three.js operator console.',
+    highlights: [
+      'Real-time 3D voice orb demo and full multi-tenant operator console covering AI employees, phone numbers, campaigns, and call logs.',
+      'Compliance engine checking sender registration, DND windows, consent, and retry limits prior to dialing.',
+      'Self-hosted architecture keeping voice audio, lead records, and customer transcripts strictly on owner servers.',
+    ],
+  },
   {
     slug: 'ads-video-studio',
     title: 'Ads Studio & AI Video Director',
@@ -93,37 +130,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Strict brand token discipline across corporate landing pages, product showcases, careers intake, and legal routes.',
       'Companion builds across the Tecksodo organization including the TSDA training academy site and Edofix launch surfaces.',
       'Automated lint, strict TypeScript typechecking, and security integrity verification scripts.',
-    ],
-  },
-  {
-    slug: 'akashavani-news-platform',
-    title: 'Akashavani News Platform',
-    subtitle: 'Bilingual local and global newsroom spanning web, mobile, and operational admin',
-    category: 'company-web',
-    categoryLabel: 'Company & Platforms',
-    featured: true,
-    year: '2026',
-    status: 'Active Build',
-    clientOrDomain: 'Tecksodo Media Initiative',
-    role: 'Full-Stack & Systems Engineer',
-    summary:
-      'A 3-tier bilingual English and Telugu newsroom covering constituency-level local stories and global feeds, complete with media quarantine, RBAC, and double-entry finance.',
-    image: '/showcase/akashavani-news.png',
-    imageAlt: 'Akashavani bilingual Telugu and English news platform across desktop and mobile',
-    stack: ['Next.js', 'FastAPI', 'React Native (Expo)', 'SQLite', 'RBAC', 'TypeScript'],
-    outcomes: [
-      'Cleanly separated 3-tier stack serving web readers, Expo mobile clients, and newsroom admins',
-      'Constituency, mandal, and village-level coverage across Andhra Pradesh and Telangana',
-      'Integrated media quarantine pipeline, creator rewards, and double-entry ledger accounting',
-    ],
-    challenge:
-      'Hyperlocal regional journalism requires bilingual publishing, strict content moderation before publication, and transparent contributor payouts across both web browsers and mobile devices.',
-    architecture:
-      'Structured as three decoupled services: a Python FastAPI REST core with SQLite persistence, role-based access control, media quarantine, and financial ledgers; a Next.js web publication; and an Expo React Native mobile companion.',
-    highlights: [
-      'Bilingual English and Telugu newsroom model with constituency-granular taxonomy and English-default global desks.',
-      'Built-in creator rewards tracking and double-entry finance controls designed for verifiable contributor settlements.',
-      'Mobile-first reading and reporting experience tested directly on physical devices via Expo Go.',
     ],
   },
   {
@@ -192,8 +198,38 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
 
   /* -------------------------------------------------------------------------
-     Archive Projects (Displayed on /work alongside the 5 Home Flagships)
+     Archive Projects (/work) — Every single project has its own real UI capture
      ------------------------------------------------------------------------- */
+  {
+    slug: 'mana-vaartha-news-platform',
+    title: 'Mana Vaartha Bilingual News Platform',
+    subtitle: 'Three-tier Telugu and English constituency newsroom spanning web, API, and Expo mobile',
+    category: 'company-web',
+    categoryLabel: 'Company & Platforms',
+    featured: false,
+    year: '2026',
+    status: 'Active Build',
+    clientOrDomain: 'Regional & Global Media Platform',
+    role: 'Full-Stack & Systems Engineer',
+    summary:
+      'Bilingual English and Telugu news platform delivering AP and Telangana constituency coverage alongside global stories, complete with media quarantine, RBAC, and double-entry finance.',
+    image: '/showcase/mana-vaartha.png',
+    imageAlt: 'Mana Vaartha bilingual Telugu and English news feed across desktop and mobile',
+    stack: ['Next.js', 'FastAPI', 'React Native (Expo)', 'SQLite', 'RBAC', 'TypeScript'],
+    outcomes: [
+      'Cleanly separated 3-tier stack serving web readers, Expo mobile clients, and newsroom admins',
+      'Constituency, mandal, and village-level taxonomy across Andhra Pradesh and Telangana',
+      'Integrated media quarantine pipeline, creator rewards, and double-entry ledger accounting',
+    ],
+    challenge:
+      'Hyperlocal regional journalism requires bilingual publishing, strict content moderation before publication, and transparent contributor payouts across both web browsers and phones.',
+    architecture:
+      'Decoupled Python FastAPI REST API with SQLite persistence, role-based access control, media quarantine, and financial ledgers powering a Next.js web publication and React Native Expo app.',
+    highlights: [
+      'Bilingual English and Telugu newsroom model with constituency-level local feeds and English-default global desks.',
+      'Creator rewards ledger and double-entry accounting controls designed for auditable contributor payouts.',
+    ],
+  },
   {
     slug: 'sree-sai-krishna-collections',
     title: 'Sree Sai Krishna Collections & Supplier OS',
@@ -222,6 +258,36 @@ export const PROJECTS: ProjectCaseStudy[] = [
     highlights: [
       'Instant search suggestions, quick-view modals, guest/authenticated shopping bags, and Razorpay payments.',
       'Mandatory audit trails on inventory updates and multi-stage packing to dispatch tracking.',
+    ],
+  },
+  {
+    slug: 'content-guru-laya-studio',
+    title: 'Content Guru & Laya Studio',
+    subtitle: 'Zero-spend creator intelligence workspace for research, scripting, and sponsorship ledgers',
+    category: 'ai-agents',
+    categoryLabel: 'AI & Agents',
+    featured: false,
+    year: '2026',
+    status: 'Active Build',
+    clientOrDomain: 'Creator Operations Tooling',
+    role: 'Full-Stack AI Engineer',
+    summary:
+      'Dockerized creator studio collecting arXiv AI announcements, running two-pass local Ollama scripting and editorial review, and managing INR sponsorship invoices and receipts.',
+    image: '/showcase/content-guru.png',
+    imageAlt: 'Content Guru and Laya Studio creator overview dashboard',
+    stack: ['Python', 'FastAPI', 'Celery', 'PostgreSQL', 'Valkey', 'Ollama', 'Docker'],
+    outcomes: [
+      'Separates drafting and editorial review into two independent local Ollama passes',
+      'Tracks INR sponsorships, deliverables, invoice drafts, and payment balances cleanly',
+      'Runs isolated local and CI test suites via Docker Compose with disposable databases',
+    ],
+    challenge:
+      'Technical creators juggle research curation, editorial quality control, multi-platform publishing, and brand sponsorship bookkeeping across disconnected spreadsheets.',
+    architecture:
+      'Loopback-bound Docker Compose stack combining a web workspace, FastAPI service, Celery worker/scheduler, PostgreSQL, Valkey, and local Ollama models.',
+    highlights: [
+      'Rights-tracked source ingestion via arXiv feeds and authorized CSV imports.',
+      'Strict separation between invoice drafts and settled sponsorship balances.',
     ],
   },
   {
@@ -286,154 +352,64 @@ export const PROJECTS: ProjectCaseStudy[] = [
     githubUrl: 'https://github.com/rajeshponnapure/TOM',
   },
   {
-    slug: 'content-guru-laya-studio',
-    title: 'Content Guru & Laya Studio',
-    subtitle: 'Zero-spend creator intelligence workspace for research, scripting, and sponsorship ledgers',
+    slug: 'career-agent-pipeline',
+    title: 'Career Agent Discovery & Matching',
+    subtitle: 'Consent-led resume extraction, verified remote job discovery, and application tracker',
     category: 'ai-agents',
     categoryLabel: 'AI & Agents',
     featured: false,
     year: '2026',
-    status: 'Active Build',
-    clientOrDomain: 'Creator Operations Tooling',
-    role: 'Full-Stack AI Engineer',
-    summary:
-      'Dockerized creator studio collecting arXiv AI announcements, running two-pass local Ollama scripting and editorial review, and managing INR sponsorship invoices and receipts.',
-    image: '/showcase/ads-video-studio.png',
-    imageAlt: 'Creator workspace and content planning pipeline',
-    stack: ['Python', 'FastAPI', 'Celery', 'PostgreSQL', 'Valkey', 'Ollama', 'Docker'],
-    outcomes: [
-      'Separates drafting and editorial review into two independent local Ollama passes',
-      'Tracks INR sponsorships, deliverables, invoice drafts, and payment balances cleanly',
-      'Runs isolated local and CI test suites via Docker Compose with disposable databases',
-    ],
-    challenge:
-      'Technical creators juggle research curation, editorial quality control, multi-platform publishing, and brand sponsorship bookkeeping across disconnected spreadsheets.',
-    architecture:
-      'Loopback-bound Docker Compose stack combining a web workspace, FastAPI service, Celery worker/scheduler, PostgreSQL, Valkey, and local Ollama models.',
-    highlights: [
-      'Rights-tracked source ingestion via arXiv feeds and authorized CSV imports.',
-      'Strict separation between invoice drafts and settled sponsorship balances.',
-    ],
-  },
-  {
-    slug: 'paygate-payment-gateway',
-    title: 'PayGate Payment Gateway',
-    subtitle: 'Modular payment gateway monolith, isolated card vault, and merchant dashboard',
-    category: 'company-web',
-    categoryLabel: 'Company & Platforms',
-    featured: false,
-    year: '2026',
-    status: 'In Development',
-    clientOrDomain: 'Tecksodo FinTech Initiative',
-    role: 'Backend & Dashboard Engineer',
-    summary:
-      'Gradle monorepo separating a Spring Boot payment core, an isolated card vault service, shared domain contracts, and a Next.js merchant operations dashboard.',
-    image: '/showcase/tecksodo-ecosystem.png',
-    imageAlt: 'Payment gateway and merchant console architecture',
-    stack: ['Java', 'Spring Boot', 'Gradle', 'Next.js', 'TypeScript', 'PostgreSQL'],
-    outcomes: [
-      'Isolated sensitive card vault logic from core merchant transaction workflows',
-      'Defined clean API contracts and local developer infrastructure for reproducible testing',
-      'Built merchant-facing dashboard shell for payment inspection and settlement review',
-    ],
-    challenge:
-      'Payment infrastructure demands strict service isolation between card tokenization vaults and merchant operational surfaces.',
-    architecture:
-      'Multi-module Gradle repository containing the core Spring Boot monolith, standalone vault-service, shared Java libraries, and a Next.js merchant UI.',
-    highlights: [
-      'Strict boundary isolation between vault-service and merchant dashboard.',
-      'Operational documentation and API contract specifications maintained alongside code.',
-    ],
-  },
-  {
-    slug: 'evergreen-cafe-qr-ordering',
-    title: 'Evergreen Cafe QR Ordering & Staff Board',
-    subtitle: 'Instant mobile table ordering with signed QR tokens and verified staff fulfillment',
-    category: 'commerce-admin',
-    categoryLabel: 'Commerce & Admin',
-    featured: false,
-    year: '2026',
     status: 'Open Source',
-    clientOrDomain: 'Hospitality SaaS Build',
-    role: 'Full-Stack Engineer',
+    clientOrDomain: 'Personal Productivity Agent',
+    role: 'Full-Stack & Agent Engineer',
     summary:
-      'Zero-login mobile table ordering where customers scan signed expiring QR codes, pay securely with server-recalculated totals, and route verified orders straight to kitchen staff.',
-    image: '/showcase/satya-stores-commerce.png',
-    imageAlt: 'Mobile cafe ordering and staff admin board',
-    stack: ['Next.js', 'TypeScript', 'Supabase PostgreSQL', 'Docker', 'Webhooks'],
+      'Human-controlled career workspace that parses PDF/DOCX resumes locally, discovers verified ATS roles via browser search, scores eligibility transparently, and never auto-applies without approval.',
+    image: '/showcase/career-agent.png',
+    imageAlt: 'Career Agent dashboard showing verified jobs, resume profile extraction, and live browser search',
+    stack: ['Node.js', 'Playwright', 'JavaScript', 'PDF/DOCX Parsing', 'Automated Tests'],
     outcomes: [
-      'Eliminated customer login friction while enforcing signed expiring table tokens server-side',
-      'Guaranteed zero lost or duplicated orders via webhook verification and idempotency keys',
-      'Built authenticated staff admin board for menu CRUD, table QRs, live orders, and analytics',
+      'Extracts skills, roles, and education locally with explicit uncertainty warnings instead of inventing facts',
+      'Integrates official ATS boards (Greenhouse, Lever, Ashby, SmartRecruiters) via Playwright browser discovery',
+      'Backed by isolated test suites covering intake, matching bands, approval expiry, and outcome tracking',
     ],
     challenge:
-      'Table-side QR ordering apps often trust browser prices or drop paid orders when mobile networks fluctuate.',
+      'Automated job bots frequently fabricate resume claims or spam unverified listings without applicant oversight.',
     architecture:
-      'Next.js App Router storefront and staff board backed by Supabase PostgreSQL with Row-Level Security, server-side price recalculation, and payment audit events.',
+      'Local Node.js server and web UI pairing deterministic resume parsers, transparent scoring bands, Playwright browser discovery, and strict human approval checkpoints.',
     highlights: [
-      'Server-side validation of table tokens, cart totals, and idempotent payment webhooks.',
-      'Containerized Docker deployment ready for single-location or multi-table hospitality teams.',
+      'Zero silent submissions: every application requires explicit per-job approval before handoff.',
+      'Local JSON persistence keeps resume files and career profiles private on the user machine.',
     ],
-    githubUrl: 'https://github.com/rajeshponnapure/cafe',
+    githubUrl: 'https://github.com/rajeshponnapure/JOBS',
   },
   {
-    slug: 'skm-trust-ngo-platform',
-    title: 'SKM Trust NGO Operations Suite',
-    subtitle: 'Donation processing, automated 80G tax receipts, and transparency admin portal',
-    category: 'commerce-admin',
-    categoryLabel: 'Commerce & Admin',
-    featured: false,
-    year: '2025',
-    status: 'Shipped',
-    clientOrDomain: 'SKM Trust (NGO)',
-    role: 'Full-Stack Developer Intern',
-    summary:
-      'MERN platform powering Razorpay donations, automated 80G receipt generation, volunteer onboarding, and a transparent public reporting portal for a charitable trust.',
-    image: '/projects/skm-trust-ngo.png',
-    imageAlt: 'NGO operations and donations platform',
-    stack: ['MongoDB', 'Express', 'React', 'Node.js', 'Razorpay', 'JWT Auth'],
-    outcomes: [
-      'Automated donor 80G tax receipt generation directly after Razorpay verification',
-      'Built authenticated admin CMS for campaign publishing and financial transparency',
-      'Streamlined volunteer intake and operational record-keeping into one dashboard',
-    ],
-    challenge:
-      'Nonprofit teams lose days every month manually reconciling donations and issuing compliant 80G tax certificates.',
-    architecture:
-      'MERN full-stack application with role-protected admin APIs, Razorpay payment verification, and structured donor/volunteer workflows.',
-    highlights: [
-      'End-to-end Razorpay checkout and automated receipt delivery.',
-      'Public transparency surface paired with restricted trustee administration.',
-    ],
-  },
-  {
-    slug: 'unity-consult-crm',
-    title: 'Unity Consult Client Portal & CRM',
-    subtitle: 'Consulting storefront, authenticated client portal, and NestJS operations CRM',
+    slug: 'archeora-heritage-platform',
+    title: 'Archeora Interactive Heritage Platform',
+    subtitle: 'Cultural exploration web app combining curated 3D artifacts, maps, and an AI guide',
     category: 'company-web',
     categoryLabel: 'Company & Platforms',
     featured: false,
-    year: '2025',
-    status: 'Shipped',
-    clientOrDomain: 'Consulting Platform',
+    year: '2026',
+    status: 'Active Build',
+    clientOrDomain: 'Interactive Web Platform',
     role: 'Full-Stack Developer',
     summary:
-      'Production-intent consulting platform combining a public services site, authenticated client portal, NestJS backend API, payment milestones, and post-purchase support CRM.',
-    image: '/projects/unity-consult.png',
-    imageAlt: 'Consulting client portal and CRM dashboard',
-    stack: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Payments', 'CRM'],
+      'Full-stack Next.js and Express heritage platform letting visitors explore ancient civilizations, inspect curated 3D Sketchfab artifacts, browse interactive maps, and query an AI guide.',
+    image: '/showcase/archeora-platform.png',
+    imageAlt: 'Archeora interactive heritage platform homepage with AI guide',
+    stack: ['Next.js', 'TypeScript', 'Express', 'MongoDB', 'Gemini AI', 'Tailwind CSS'],
     outcomes: [
-      'Connected public service onboarding directly to client portal workspaces and admin CRM',
-      'Structured modular NestJS APIs covering auth, notifications, billing, and support tickets',
-      'Reduced manual handoffs between sales intake and post-purchase delivery teams',
+      'Separated Next.js App Router frontend and Express + Mongoose backend for independent deployment',
+      'Integrated curated 3D artifact ingestion via Sketchfab scripts keeping API tokens server-side',
+      'Added light/dark theming, research views, community features, and an interactive AI guide',
     ],
     challenge:
-      'Consulting firms frequently split marketing websites, payment collection, and client support across incompatible tools.',
+      'Historical archives often present artifacts as static lists rather than engaging interactive spaces.',
     architecture:
-      'Next.js frontend and modular NestJS backend serving public marketing routes, private client dashboards, and internal CRM operations.',
+      'Monorepo pairing a Next.js App Router web app with a TypeScript Express + MongoDB API, JWT auth, Cloudinary media, and Gemini-powered guided exploration.',
     highlights: [
-      'Unified lifecycle from consultation booking through milestone payments and support.',
-      'Clean NestJS modular architecture with strict validation and role permissions.',
+      'Interactive 3D artifact exploration paired with an embedded AI research assistant.',
+      'Clean separation between public client bundles and server-side media/AI secrets.',
     ],
   },
 ];

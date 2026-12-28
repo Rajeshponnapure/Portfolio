@@ -5,9 +5,9 @@ const BASE_URL = 'https://rajeshponnapureddy.vercel.app';
 const PAGES = [
   { url: '/', changefreq: 'weekly', priority: 1.0 },
   { url: '/work', changefreq: 'weekly', priority: 0.9 },
+  { url: '/work/akashavani-voice-ai', changefreq: 'monthly', priority: 0.8 },
   { url: '/work/ads-video-studio', changefreq: 'monthly', priority: 0.8 },
   { url: '/work/tecksodo-web-ecosystem', changefreq: 'monthly', priority: 0.8 },
-  { url: '/work/akashavani-news-platform', changefreq: 'monthly', priority: 0.8 },
   { url: '/work/ai-instagram-email-agent', changefreq: 'monthly', priority: 0.8 },
   { url: '/work/satya-stores-commerce', changefreq: 'monthly', priority: 0.8 },
 ];

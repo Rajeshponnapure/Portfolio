@@ -1,10 +1,13 @@
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '@phosphor-icons/react';
 import { PROJECTS, getProjectBySlug } from '../data/projects';
 import { PROFILE } from '../data/profile';
+import { BlurText } from '../components/BlurText';
 import { ProjectMedia } from '../components/ProjectMedia';
 import { Reveal } from '../components/Reveal';
 import { SEO } from '../components/SEO';
+import { SpotlightCard } from '../components/SpotlightCard';
 
 export default function CaseStudyPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -25,7 +28,12 @@ export default function CaseStudyPage() {
         path={`/work/${project.slug}`}
       />
 
-      <article className="mx-auto max-w-5xl px-5 pb-24 pt-12 sm:px-8 lg:pt-16">
+      <motion.article
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.42, ease: [0.23, 1, 0.32, 1] }}
+        className="mx-auto max-w-5xl px-5 pb-24 pt-12 sm:px-8 lg:pt-16"
+      >
         <Link
           to="/work"
           className="inline-flex items-center gap-2 text-sm font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)]"
@@ -40,7 +48,7 @@ export default function CaseStudyPage() {
             {project.categoryLabel}
           </p>
           <h1 className="mt-3 text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-[var(--ink)] sm:text-5xl">
-            {project.title}
+            <BlurText text={project.title} />
           </h1>
           <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
             {project.subtitle}
@@ -75,7 +83,7 @@ export default function CaseStudyPage() {
         </header>
 
         {/* Specs Metadata Bar */}
-        <dl className="mt-10 grid grid-cols-2 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:grid-cols-4 sm:p-6">
+        <dl className="mt-10 grid grid-cols-2 gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 backdrop-blur-md sm:grid-cols-4 sm:p-6">
           <div>
             <dt className="font-mono-tech text-xs text-[var(--ink-muted)]">Client / Domain</dt>
             <dd className="mt-1.5 text-sm font-medium text-[var(--ink)]">
@@ -99,7 +107,7 @@ export default function CaseStudyPage() {
         {/* Full-Width Cover Visual or Live Demo Video */}
         <Reveal className="mt-10">
           {project.videoUrl ? (
-            <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] shadow-[var(--shadow-soft)]">
+            <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-solid)] shadow-[var(--shadow-soft)]">
               <video
                 src={project.videoUrl}
                 poster={project.image}
@@ -186,29 +194,31 @@ export default function CaseStudyPage() {
         {/* Next Project Navigation */}
         {nextProject && (
           <Reveal className="mt-16 border-t border-[var(--border)] pt-10">
-            <Link
-              to={`/work/${nextProject.slug}`}
-              className="group flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-soft)] transition-shadow hover:shadow-[var(--shadow-elevated)] sm:flex-row sm:items-center"
-            >
-              <div>
-                <p className="font-mono-tech text-xs text-[var(--ink-muted)]">Next case study</p>
-                <p className="mt-1 text-xl font-semibold tracking-[-0.02em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
-                  {nextProject.title}
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--ink)] group-hover:text-[var(--accent)]">
-                <span>Open</span>
-                <ArrowRight
-                  size={16}
-                  weight="regular"
-                  className="transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </span>
-            </Link>
+            <SpotlightCard className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-soft)] backdrop-blur-md transition-shadow hover:shadow-[var(--shadow-elevated)]">
+              <Link
+                to={`/work/${nextProject.slug}`}
+                className="group flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center"
+              >
+                <div>
+                  <p className="font-mono-tech text-xs text-[var(--ink-muted)]">Next case study</p>
+                  <p className="mt-1 text-xl font-semibold tracking-[-0.02em] text-[var(--ink)] transition-colors group-hover:text-[var(--accent)]">
+                    {nextProject.title}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--ink)] group-hover:text-[var(--accent)]">
+                  <span>Open</span>
+                  <ArrowRight
+                    size={16}
+                    weight="regular"
+                    className="transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            </SpotlightCard>
           </Reveal>
         )}
-      </article>
+      </motion.article>
     </>
   );
 }
