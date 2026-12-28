@@ -48,6 +48,9 @@ vi.mock('framer-motion', () => {
       article: ({ children, ...props }: Record<string, unknown>) => (
         <article {...stripMotionProps(props)}>{children as ReactNode}</article>
       ),
+      header: ({ children, ...props }: Record<string, unknown>) => (
+        <header {...stripMotionProps(props)}>{children as ReactNode}</header>
+      ),
     },
     AnimatePresence: ({ children }: { children?: ReactNode }) => <>{children}</>,
     MotionConfig: ({ children }: { children?: ReactNode }) => <>{children}</>,

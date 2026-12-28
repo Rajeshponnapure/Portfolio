@@ -1,20 +1,21 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Portfolio', () => {
-  test('home page loads hero, flagships, ambient backdrop, and accurate contact details', async ({
+  test('home page loads full name in header, nature backdrop, flagships, and accurate contact details', async ({
     page,
   }) => {
     await page.goto('/');
+    await expect(page.locator('header')).toContainText('Gnana Rajeswara Reddy');
     await expect(
       page.getByRole('heading', {
         level: 1,
         name: /Autonomous agents and production web systems/i,
       }),
     ).toBeVisible();
+    await expect(page.locator('img[src="/backdrop/nature-daylight.png"]')).toBeAttached();
     await expect(page.getByText('Akashavani AI Voice Telecalling')).toBeVisible();
     await expect(page.getByText('Ads Studio & AI Video Director')).toBeVisible();
     await expect(page.getByText('AI Instagram Email Publishing Agent')).toBeVisible();
-    await expect(page.locator('canvas')).toBeVisible();
     await expect(page.locator('footer')).toBeVisible();
 
     const bodyText = (await page.locator('body').innerText()) || '';

@@ -3,45 +3,48 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   Editorial Studio Design Tokens + Ambient Motion System
-   Light-first alabaster canvas + deep charcoal ink + single cobalt accent.
-   Obsidian dark mode with calibrated AA contrast across every surface.
+   Editorial Architectural Monograph Design Tokens
+   Floating crisp paper sheets over serene daylight/twilight nature photography.
    ========================================================================== */
 
 :root {
-  --bg: #f7f8fa;
-  --surface: rgba(255, 255, 255, 0.88);
+  --bg: #eef2f5;
+  --header-bg: rgba(255, 255, 255, 0.84);
+  --sheet-bg: rgba(255, 255, 255, 0.94);
+  --sheet-tinted: rgba(246, 248, 251, 0.95);
+  --surface: rgba(255, 255, 255, 0.92);
   --surface-solid: #ffffff;
-  --surface-subtle: #eff1f5;
-  --surface-tinted: rgba(239, 242, 248, 0.58);
-  --border: #e1e5ed;
-  --border-strong: #c8d0de;
-  --ink: #0f141d;
-  --ink-secondary: #434c5c;
-  --ink-muted: #5b6578;
+  --surface-subtle: #f1f3f7;
+  --border: #e3e6ee;
+  --border-strong: #cdd3e0;
+  --crosshair: #b6bfce;
+  --ink: #11151d;
+  --ink-secondary: #434d5e;
+  --ink-muted: #5c6678;
   --accent: #1d4ed8;
   --accent-hover: #1e40af;
   --accent-soft: rgba(29, 78, 216, 0.09);
   --accent-ink: #ffffff;
   --spotlight: rgba(29, 78, 216, 0.08);
-  --wash-1: rgba(37, 99, 235, 0.11);
-  --wash-2: rgba(99, 102, 241, 0.08);
-  --wash-3: rgba(14, 165, 233, 0.08);
-  --shadow-soft: 0 1px 2px rgba(15, 20, 29, 0.04), 0 8px 24px rgba(15, 20, 29, 0.045);
-  --shadow-elevated: 0 4px 10px rgba(15, 20, 29, 0.06), 0 22px 48px rgba(15, 20, 29, 0.09);
-  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow-soft: 0 1px 2px rgba(15, 20, 29, 0.04), 0 8px 24px rgba(15, 20, 29, 0.05);
+  --shadow-elevated: 0 6px 16px rgba(15, 20, 29, 0.07), 0 24px 56px rgba(15, 20, 29, 0.11);
+  --shadow-sheet: 0 -4px 24px rgba(15, 20, 29, 0.06), 0 28px 70px rgba(15, 20, 29, 0.14);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: light;
 }
 
 .dark {
   --bg: #090c12;
-  --surface: rgba(16, 20, 30, 0.82);
-  --surface-solid: #111520;
-  --surface-subtle: #151b28;
-  --surface-tinted: rgba(17, 22, 34, 0.62);
-  --border: #22293a;
-  --border-strong: #323c52;
+  --header-bg: rgba(11, 15, 23, 0.84);
+  --sheet-bg: rgba(14, 18, 27, 0.92);
+  --sheet-tinted: rgba(18, 23, 35, 0.94);
+  --surface: rgba(17, 22, 33, 0.9);
+  --surface-solid: #121722;
+  --surface-subtle: #171d2c;
+  --border: #232b3d;
+  --border-strong: #333e56;
+  --crosshair: #4b5875;
   --ink: #f3f5f8;
   --ink-secondary: #b1bacb;
   --ink-muted: #8490a6;
@@ -50,11 +53,9 @@
   --accent-soft: rgba(59, 130, 246, 0.15);
   --accent-ink: #ffffff;
   --spotlight: rgba(96, 165, 250, 0.13);
-  --wash-1: rgba(59, 130, 246, 0.16);
-  --wash-2: rgba(99, 102, 241, 0.12);
-  --wash-3: rgba(14, 165, 233, 0.1);
-  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.32);
-  --shadow-elevated: 0 6px 14px rgba(0, 0, 0, 0.48), 0 24px 52px rgba(0, 0, 0, 0.52);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 8px 20px rgba(0, 0, 0, 0.52), 0 28px 60px rgba(0, 0, 0, 0.58);
+  --shadow-sheet: 0 -6px 28px rgba(0, 0, 0, 0.45), 0 32px 80px rgba(0, 0, 0, 0.62);
 
   color-scheme: dark;
 }
@@ -107,42 +108,6 @@
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Soft ambient architectural gradient washes (Aurora-inspired) */
-@keyframes ambientDrift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2.5%, -2%, 0) scale(1.06);
-  }
-}
-
-.ambient-wash {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(88px);
-  will-change: transform;
-  animation: ambientDrift 22s ease-in-out infinite;
-}
-
-.ambient-wash-top {
-  top: -16%;
-  right: -8%;
-  width: min(760px, 75vw);
-  height: min(620px, 65vw);
-  background: radial-gradient(circle at 40% 40%, var(--wash-1), var(--wash-2) 52%, transparent 76%);
-}
-
-.ambient-wash-bottom {
-  bottom: -18%;
-  left: -10%;
-  width: min(720px, 72vw);
-  height: min(560px, 60vw);
-  animation-delay: -11s;
-  background: radial-gradient(circle at 50% 50%, var(--wash-3), var(--wash-2) 55%, transparent 78%);
-}
-
 /* Tactile press feedback */
 .pressable {
   transition:
@@ -159,7 +124,7 @@
 
 /* Smooth hover zoom & spotlight gated to fine-pointer devices only */
 .media-zoom {
-  transition: transform 540ms var(--ease-out-expo);
+  transition: transform 580ms var(--ease-out-expo);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -195,10 +160,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ambient-wash {
-    animation: none !important;
-  }
-
   *,
   *::before,
   *::after {

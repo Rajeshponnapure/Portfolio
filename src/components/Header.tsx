@@ -24,20 +24,27 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-[72px] border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--bg)_84%,transparent)] backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+    <motion.header
+      initial={{ y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+      className="sticky top-0 z-50 h-[72px] border-b border-[var(--border)] bg-[var(--header-bg)] backdrop-blur-xl"
+    >
+      <div className="mx-auto flex h-full max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
           onClick={() => setMenuOpen(false)}
-          className="pressable inline-flex items-center gap-3 whitespace-nowrap text-[var(--ink)]"
+          className="pressable inline-flex min-w-0 items-center gap-2.5 text-[var(--ink)]"
         >
-          <span className="font-mono-tech flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] text-xs font-medium tracking-tight text-[var(--ink)]">
+          <span className="font-mono-tech flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface-solid)] text-xs font-medium tracking-tight text-[var(--ink)]">
             {PROFILE.monogram}
           </span>
-          <span className="text-[15px] font-semibold tracking-[-0.02em]">{PROFILE.shortName}</span>
+          <span className="truncate text-[13.5px] font-semibold tracking-[-0.02em] sm:text-[15px]">
+            {PROFILE.fullName}
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const active = isNavActive(item.to);
             return (
@@ -46,7 +53,7 @@ export function Header() {
                 to={item.to}
                 className={`pressable whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium ${
                   active
-                    ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[var(--shadow-soft)] ring-1 ring-[var(--border)]'
+                    ? 'bg-[var(--surface-solid)] text-[var(--ink)] shadow-[var(--shadow-soft)] ring-1 ring-[var(--border)]'
                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
                 }`}
               >
@@ -56,12 +63,12 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-            className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+            className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-solid)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
           >
             {theme === 'light' ? (
               <Moon size={18} weight="regular" aria-hidden="true" />
@@ -72,7 +79,7 @@ export function Header() {
 
           <a
             href={`mailto:${PROFILE.email}`}
-            className="pressable hidden whitespace-nowrap rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] sm:inline-flex"
+            className="pressable hidden whitespace-nowrap rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] md:inline-flex"
           >
             Get in touch
           </a>
@@ -82,7 +89,7 @@ export function Header() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] md:hidden"
+            className="pressable inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-solid)] text-[var(--ink)] lg:hidden"
           >
             {menuOpen ? <X size={18} weight="regular" /> : <List size={18} weight="regular" />}
           </button>
@@ -96,7 +103,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-            className="border-b border-[var(--border)] bg-[var(--surface)] px-5 py-4 shadow-[var(--shadow-elevated)] md:hidden"
+            className="border-b border-[var(--border)] bg-[var(--surface-solid)] px-5 py-4 shadow-[var(--shadow-elevated)] lg:hidden"
           >
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {NAV_ITEMS.map((item) => (
@@ -120,6 +127,6 @@ export function Header() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

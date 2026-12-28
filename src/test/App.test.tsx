@@ -30,8 +30,12 @@ describe('Portfolio application', () => {
     document.documentElement.classList.remove('dark');
   });
 
-  it('renders flagship projects, accurate location, and excludes removed items and phone numbers', () => {
+  it('renders full name in header, flagship projects, accurate location, and excludes removed items and phone numbers', () => {
     renderRoute('/');
+
+    expect(
+      screen.getByRole('banner').textContent,
+    ).toContain('Gnana Rajeswara Reddy');
 
     expect(
       screen.getByRole('heading', {
