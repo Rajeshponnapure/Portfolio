@@ -3,12 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gnana Rajeshwara Reddy | AI Full-Stack Portfolio</title>
-    <meta name="description" content="Cinematic portfolio for Gnana Rajeshwara Reddy, full-stack AI builder working across agents, machine learning, IoT, automation and realtime systems." />
-    <meta property="og:title" content="Gnana Rajeshwara Reddy | AI Full-Stack Portfolio" />
-    <meta property="og:description" content="AI agents, full-stack platforms, realtime systems, IoT dashboards and automation pipelines." />
-    <meta property="og:image" content="/portraits/rajesh-masked.png" />
+    <title>Gnana Rajeswara Reddy | AI & Full-Stack Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Gnana Rajeswara Reddy, AI and full-stack software engineer based in Hyderabad, India. Autonomous agents, production web platforms, and client commerce systems."
+    />
+    <meta property="og:title" content="Gnana Rajeswara Reddy | AI & Full-Stack Engineer" />
+    <meta
+      property="og:description"
+      content="Autonomous AI workflows, multi-tenant platforms, and production web engineering."
+    />
+    <meta property="og:image" content="/og-image.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme = saved === 'dark' || saved === 'light' ? saved : 'light';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -2,63 +2,38 @@ import { Component, type ErrorInfo, type ReactNode } from 'react';
 
 interface Props {
   children: ReactNode;
-  fallback?: ReactNode;
-  onError?: (error: Error, errorInfo: ErrorInfo) => void;
 }
 
 interface State {
   hasError: boolean;
-  error: Error | null;
 }
 
 export class ErrorBoundary extends Component<Props, State> {
-  state: State = { hasError: false, error: null };
+  state: State = { hasError: false };
 
-  static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error };
+  static getDerivedStateFromError(): State {
+    return { hasError: true };
   }
 
-  componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('ErrorBoundary caught:', error, errorInfo);
-    this.props.onError?.(error, errorInfo);
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('Portfolio render error:', error, info);
   }
 
   render() {
     if (this.state.hasError) {
-      if (this.props.fallback) {
-        return this.props.fallback;
-      }
       return (
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          minHeight: '50vh',
-          color: 'var(--soft)',
-          fontFamily: 'var(--font-mono, "JetBrains Mono", monospace)',
-          padding: '2rem',
-          textAlign: 'center'
-        }}>
-          <div>
-            <h2 style={{ color: 'var(--ember)', marginBottom: '1rem' }}>Something went wrong</h2>
-            <p style={{ marginBottom: '1.5rem' }}>
-              {this.state.error?.message || 'An unexpected error occurred'}
-            </p>
-            <button
-              onClick={() => this.setState({ hasError: false, error: null })}
-              style={{
-                padding: '0.75rem 1.5rem',
-                background: 'linear-gradient(100deg, var(--amber), var(--ember))',
-                color: '#06070b',
-                border: 'none',
-                borderRadius: '999px',
-                fontWeight: 700,
-                cursor: 'pointer'
-              }}
-            >
-              Try again
-            </button>
-          </div>
+        <div className="flex min-h-[100dvh] flex-col items-center justify-center bg-[var(--bg)] px-6 text-center text-[var(--ink)]">
+          <h1 className="text-2xl font-semibold tracking-tight">Something went wrong</h1>
+          <p className="mt-2 max-w-md text-sm text-[var(--ink-secondary)]">
+            A rendering error occurred while loading this page. Reload to restore the view.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="pressable mt-6 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-ink)]"
+          >
+            Reload page
+          </button>
         </div>
       );
     }

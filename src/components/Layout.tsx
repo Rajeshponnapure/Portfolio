@@ -1,21 +1,18 @@
 import { Outlet } from 'react-router-dom';
-import { Background } from '../components/Background';
-import { Cursor } from '../components/Cursor';
-import { Dock } from '../components/Dock';
-import { Footer } from '../components/Footer';
-import { Header } from '../components/Header';
+import { Header } from './Header';
+import { Footer } from './Footer';
 
 export function Layout() {
   return (
-    <>
-      <Cursor />
-      <Background />
+    <div className="flex min-h-[100dvh] flex-col bg-[var(--bg)] text-[var(--ink)]">
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
       <Header />
-      <Dock />
-      <main className="desktop">
+      <main id="main-content" className="flex-1">
         <Outlet />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

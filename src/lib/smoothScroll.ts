@@ -3,41 +3,43 @@ import Lenis from 'lenis';
 let instance: Lenis | null = null;
 let rafId = 0;
 
-/** Buttery inertial scroll (Lenis). Created once for the whole app. */
-export function initSmoothScroll(): Lenis {
+export function initSmoothScroll(): Lenis | null {
+  if (typeof window === 'undefined') return null;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return null;
+  }
   if (instance) return instance;
+
   instance = new Lenis({
-    duration: 1.15,
+    duration: 1.05,
     easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
-    touchMultiplier: 1.4,
+    touchMultiplier: 1.3,
   });
+
   const raf = (time: number) => {
     instance?.raf(time);
-    rafId = requestAnimationFrame(raf);
+    rafId = window.requestAnimationFrame(raf);
   };
-  rafId = requestAnimationFrame(raf);
+  rafId = window.requestAnimationFrame(raf);
   return instance;
 }
 
-export function smoothScrollTo(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  if (instance) instance.scrollTo(el, { offset: 0, duration: 1.2 });
-  else el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-export function pauseSmoothScroll() {
-  instance?.stop();
-}
-
-export function resumeSmoothScroll() {
-  instance?.start();
+export function scrollToTopImmediate() {
+  if (instance) {
+    instance.scrollTo(0, { immediate: true });
+  } else if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
 }
 
 export function destroySmoothScroll() {
-  if (!instance) return;
-  cancelAnimationFrame(rafId);
-  instance.destroy();
-  instance = null;
+  if (rafId) {
+    window.cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  if (instance) {
+    instance.destroy();
+    instance = null;
+  }
 }

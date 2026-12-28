@@ -1,75 +1,69 @@
-import { useEffect, Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { useOs } from './store';
+import { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { ThemeProvider } from './lib/theme';
+import { destroySmoothScroll, initSmoothScroll, scrollToTopImmediate } from './lib/smoothScroll';
 import { Layout } from './components/Layout';
-import { initSmoothScroll, pauseSmoothScroll, resumeSmoothScroll } from './lib/smoothScroll';
-import { useWebVitals, useErrorTracking } from './hooks/usePerformanceMonitoring';
-import { SkipLink, useFocusVisible, useReducedMotion } from './hooks/useAccessibility';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
-const AboutPage = lazy(() => import('./pages/AboutPage'));
-const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
-const ArsenalPage = lazy(() => import('./pages/ArsenalPage'));
-const JourneyPage = lazy(() => import('./pages/JourneyPage'));
-const ConnectPage = lazy(() => import('./pages/ConnectPage'));
+const WorkPage = lazy(() => import('./pages/WorkPage'));
+const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'));
 
-function LoadingFallback() {
+function ScrollReset() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    scrollToTopImmediate();
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function PageSkeleton() {
   return (
-    <div className="loading-fallback" style={{
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      minHeight: '50vh',
-      color: 'var(--muted)',
-      fontFamily: 'var(--font-mono, "JetBrains Mono", monospace)',
-      fontSize: '14px'
-    }}>
-      Loading…
+    <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8" aria-busy="true" aria-label="Loading page">
+      <div className="h-6 w-40 animate-pulse rounded-lg bg-[var(--surface-subtle)]" />
+      <div className="mt-6 h-12 max-w-xl animate-pulse rounded-xl bg-[var(--surface-subtle)]" />
+      <div className="mt-4 h-5 max-w-md animate-pulse rounded-lg bg-[var(--surface-subtle)]" />
+      <div className="mt-14 aspect-[16/10] w-full animate-pulse rounded-2xl bg-[var(--surface-subtle)]" />
     </div>
   );
 }
 
-function App() {
-  const { phase, login } = useOs();
-
-  useWebVitals();
-  useErrorTracking();
-  useFocusVisible();
-  useReducedMotion();
-
+export default function App() {
   useEffect(() => {
     initSmoothScroll();
+    return () => destroySmoothScroll();
   }, []);
 
-  // Handle lock screen scroll - allow scrolling on home page for parallax
-  useEffect(() => {
-    if (phase === 'lock') {
-      document.body.style.overflow = '';
-      resumeSmoothScroll();
-    } else {
-      document.body.style.overflow = '';
-      resumeSmoothScroll();
-    }
-  }, [phase]);
-
   return (
-    <BrowserRouter>
-      <SkipLink target="#main-content" />
-      <Suspense fallback={<LoadingFallback />}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<HomePage />} />
-            <Route path="about" element={<AboutPage />} />
-            <Route path="projects" element={<ProjectsPage />} />
-            <Route path="arsenal" element={<ArsenalPage />} />
-            <Route path="journey" element={<JourneyPage />} />
-            <Route path="connect" element={<ConnectPage />} />
-          </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Suspense>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <ThemeProvider>
+        <MotionConfig reducedMotion="user">
+          <BrowserRouter>
+            <ScrollReset />
+            <Suspense fallback={<PageSkeleton />}>
+              <Routes>
+                <Route element={<Layout />}>
+                  <Route index element={<HomePage />} />
+                  <Route path="work" element={<WorkPage />} />
+                  <Route path="work/:slug" element={<CaseStudyPage />} />
+                  <Route path="projects" element={<Navigate to="/work" replace />} />
+                </Route>
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </BrowserRouter>
+        </MotionConfig>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }
-
-export default App;

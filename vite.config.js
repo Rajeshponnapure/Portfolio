@@ -1,5 +1,5 @@
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 
 export default {
   plugins: [react(), tailwindcss()],
@@ -7,50 +7,58 @@ export default {
     target: 'es2022',
     minify: 'esbuild',
     cssCodeSplit: true,
-    sourcemap: true,
+    sourcemap: false,
     rollupOptions: {
       output: {
-        manualChunks: function (id) {
+        manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router') || id.includes('react-helmet')) return 'vendor-react'
-            if (id.includes('framer-motion')) return 'vendor-motion'
-            if (id.includes('three') || id.includes('@react-three')) return 'vendor-three'
-            if (id.includes('zustand') || id.includes('lenis') || id.includes('gsap')) return 'vendor-utils'
+            if (
+              id.includes('react') ||
+              id.includes('react-dom') ||
+              id.includes('react-router') ||
+              id.includes('react-helmet')
+            ) {
+              return 'vendor-react';
+            }
+            if (id.includes('framer-motion')) return 'vendor-motion';
+            if (id.includes('@phosphor-icons')) return 'vendor-icons';
+            if (id.includes('lenis')) return 'vendor-scroll';
           }
         },
         chunkFileNames: 'assets/js/[name]-[hash].js',
         entryFileNames: 'assets/js/[name]-[hash].js',
-        assetFileNames: function (assetInfo) {
-          var info = assetInfo.name.split('.')
-          var ext = info[info.length - 1]
-          if (/\.(png|jpe?g|gif|svg|webp|avif|ico)$/.test(assetInfo.name)) return 'assets/images/[name]-[hash].' + ext
-          if (/\.(woff2?|ttf|eot)$/.test(assetInfo.name)) return 'assets/fonts/[name]-[hash].' + ext
-          if (/\.css$/.test(assetInfo.name)) return 'assets/css/[name]-[hash].' + ext
-          return 'assets/[name]-[hash].' + ext
+        assetFileNames(assetInfo) {
+          const name = assetInfo.name || 'asset';
+          const ext = name.split('.').pop();
+          if (/\.(png|jpe?g|gif|svg|webp|avif|ico)$/i.test(name)) {
+            return `assets/images/[name]-[hash].${ext}`;
+          }
+          if (/\.(woff2?|ttf|eot)$/i.test(name)) {
+            return `assets/fonts/[name]-[hash].${ext}`;
+          }
+          if (/\.css$/i.test(name)) {
+            return `assets/css/[name]-[hash].${ext}`;
+          }
+          return `assets/[name]-[hash].${ext}`;
         },
       },
     },
+  },
   server: {
     headers: {
       'X-Content-Type-Options': 'nosniff',
       'X-Frame-Options': 'DENY',
-      'X-XSS-Protection': '1; mode=block',
       'Referrer-Policy': 'strict-origin-when-cross-origin',
     },
   },
   preview: {
     port: 4173,
     headers: {
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
     },
   },
   optimizeDeps: {
-    include: ['react', 'react-dom', 'react-router-dom', 'framer-motion', 'zustand', 'lenis', 'gsap'],
+    include: ['react', 'react-dom', 'react-router-dom', 'framer-motion', 'lenis'],
   },
-  esbuild: {
-    legalComments: 'none',
-    treeShaking: true,
-    pure: ['console.log', 'console.debug'],
-  },
-},
-}
+};
